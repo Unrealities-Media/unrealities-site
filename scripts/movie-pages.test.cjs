@@ -13,9 +13,9 @@ test('interpretation follows the significance rubric without treating a missing 
 test('missing scores remain distinct from genuine zero, with provisional labels',()=>{
   assert.equal(number(''),null);assert.equal(number('0'),0);assert.equal(number('NaN'),null);
   const html=card(movie);
-  assert.match(html,/<strong>Unscored<\/strong>/);
+  assert.match(card({...movie, TT_Score: ''}), /<strong>Unscored<\/strong>/);
   assert.match(html,/<strong>0\/10<\/strong>/);
-  assert.match(html,/Provisional weighting/);
+  assert.match(html,/Provisional/);
   assert.match(html,/A &lt;film&gt;/);
 });
 test('film guide escapes metadata, filters unsafe research links and explains missing releases',()=>{

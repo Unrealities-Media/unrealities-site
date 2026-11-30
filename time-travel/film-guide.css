@@ -1,0 +1,280 @@
+.film-guide {
+  max-width: 1180px;
+}
+
+.film-guide .archive-breadcrumb {
+  padding-block: 4px;
+}
+
+.guide-mast {
+  padding-block: 12px 24px;
+}
+
+.guide-mast h1 {
+  max-width: 27ch;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.12;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.guide-mast .film-byline {
+  margin-block: 7px 18px;
+}
+
+.guide-verdict {
+  max-width: 75ch;
+}
+
+.guide-classification {
+  display: flex;
+  gap: 4px 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+  font-size: .875rem;
+  color: #526775;
+}
+
+.guide-classification strong {
+  color: #244f61;
+}
+
+.guide-verdict > p:last-child {
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.guide-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 800px;
+  margin: 18px 0 8px;
+  border: 1px solid #cbd9df;
+  border-radius: 8px;
+  background: #eef2f3;
+}
+
+.guide-metrics > div {
+  padding: 12px 16px;
+}
+
+.guide-metrics > div + div {
+  border-inline-start: 1px solid #cbd9df;
+}
+
+.guide-metrics dt {
+  color: #344f60;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.guide-metrics dd {
+  margin: 4px 0 0;
+  font-size: clamp(1.125rem, 2.7vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.guide-metrics small {
+  display: block;
+  margin-top: 2px;
+  color: #526775;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.guide-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.guide-jumps a,
+.edition-table a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px 8px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-jumps a {
+  flex-wrap: wrap;
+  font-size: .9375rem;
+}
+
+.guide-jumps small {
+  color: #526775;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.guide-synopsis {
+  max-width: 78ch;
+  margin-block: 12px 8px;
+  line-height: 1.65;
+}
+
+.guide-disclosure {
+  max-width: 78ch;
+  margin: 4px 0;
+}
+
+.guide-disclosure summary,
+.edition-specs summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.guide-disclosure > p {
+  margin-block: 8px 12px;
+}
+
+.film-guide .related-path {
+  text-decoration: underline;
+}
+
+.guide-section {
+  padding-block: 24px;
+  border-top: 1px solid #cbd9df;
+  scroll-margin-top: 18px;
+}
+
+.guide-section h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.guide-section .release-controls {
+  margin: 12px 0;
+}
+
+.guide-section .release-controls select {
+  min-height: 44px;
+}
+
+.edition-table {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #cbd9df;
+  border-collapse: collapse;
+  font-size: .875rem;
+  text-align: left;
+}
+
+.edition-table th,
+.edition-table td {
+  padding: 9px 12px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.edition-table thead {
+  background: #eef2f3;
+}
+
+.edition-table tbody tr {
+  border-top: 1px solid #d8e0e4;
+}
+
+.edition-table th:first-child {
+  width: 39%;
+}
+
+.edition-table a {
+  margin-block: -8px;
+}
+
+.edition-label {
+  display: none;
+}
+
+.edition-specs {
+  color: #526775;
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.edition-specs summary {
+  margin-block: -4px;
+  padding-block: 12px;
+}
+
+.edition-specs dl {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+
+.edition-specs dt {
+  font-weight: 700;
+}
+
+.edition-specs dd {
+  margin: 0;
+}
+
+@media (max-width: 690px) {
+  .guide-metrics > div {
+    padding: 9px 8px;
+  }
+
+  .guide-metrics dt {
+    min-height: 2.5em;
+  }
+
+  .edition-table,
+  .edition-table tbody {
+    display: block;
+  }
+
+  .edition-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .edition-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 12px;
+  }
+
+  .edition-table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .edition-table tbody th:first-child {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .edition-table tbody th,
+  .edition-table td {
+    padding: 3px 10px 6px 0;
+  }
+
+  .edition-table a {
+    margin-block: -6px 0;
+  }
+
+  .edition-label {
+    display: block;
+    color: #526775;
+    font-size: .8125rem;
+    font-weight: 600;
+  }
+}
