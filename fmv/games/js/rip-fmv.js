@@ -27,5 +27,5 @@
     $('#series-search').addEventListener('input',render);
     render();
   };
-  init().catch(error=>{$('#series-summary').textContent='The series list could not be loaded. The complete catalog and written episode plan remain linked below.';$('#series-error').hidden=false;$('#series-error').textContent=error.message;});
+  init().catch(error=>{$('#series-summary').textContent='The series list could not be loaded. Use the link above to explore the complete catalog.';$('#series-error').hidden=false;$('#series-error').textContent=error.message;});
 })();
