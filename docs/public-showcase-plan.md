@@ -17,7 +17,7 @@ From `unrealities-site`, run:
 ```sh
 node scripts/update-site.cjs
 node scripts/update-site.cjs --check --upstream
-node --test scripts/projects.test.cjs
+node --test scripts/*.test.cjs
 git diff --check
 ```
 
@@ -59,9 +59,40 @@ it manually once to verify repository access. Review the artifact with
 diff, and run checks before merging. The schedule detects changed public inputs;
 the release checklist catches product changes whose summaries were overlooked.
 
+## FMV public files
+
+Treat the generated patch as public as soon as Actions uploads it. The private
+`fmv-games` checkout supplies only the paths in `scripts/sync-fmv.cjs` and the
+artwork named by the reviewed catalog. Add a path only after reviewing its
+contents and confirming that the public site needs it. Never copy a whole
+source folder. The site generates an empty tracker and a catalog CSV. Keep the
+source workbook, personal overlays and production documents in the private repo.
+
+The catalog, platform notes and series selections mix public and editorial
+material. Their public exports must match the reviewed SHA-256 digests before
+the sync can write files or create a patch. To review a change, run this in
+the site checkout with Node 24 and the private sibling available. Substitute
+the path reported by the check. Keep the candidate outside the public repo.
+
+```sh
+file=data/games.json
+candidate=$(mktemp)
+node -e 'const name = process.argv[1]
+  const src = require("node:fs").readFileSync("../fmv-games/" + name, "utf8")
+  process.stdout.write(require("./scripts/fmv-public.cjs").publicFile(name, src.replaceAll("\r\n", "\n")))' "$file" > "$candidate"
+git diff --no-index -- "fmv/games/$file" "$candidate"
+shasum -a 256 "$candidate"
+```
+
+Review the diff locally, including any new art it references. Adjust the export
+in `scripts/fmv-public.cjs` if needed. After approval, update the matching digest
+in `scripts/sync-fmv.cjs`, regenerate and run the checks above. Review and remove
+obsolete generated files explicitly. The sync refuses unexpected output files.
+Run `node scripts/sync-fmv.cjs --check-public` for a standalone snapshot check.
+
 ## Public archive and source ownership
 
-The complete FMV catalog is synced from `fmv-games`. The time-travel archive comes from `movie-archivist/public-catalog.cjs`, which verifies both recovery checksums and selects an explicit allowlist of film metadata and research fields. It never exports personal-state, episodes, saved views, production plans, raw recovery files or arbitrary future fields. All catalog records are included, with included/questionable/excluded assessments visible. Significance is not a film-quality rating; lower-confidence scores are marked provisional.
+The time-travel archive comes from `movie-archivist/public-catalog.cjs`, which verifies both recovery checksums and selects an explicit allowlist of film metadata and research fields. It never exports personal-state, episodes, saved views, production plans, raw recovery files or arbitrary future fields. All catalog records are included, with included/questionable/excluded assessments visible. Significance is not a film-quality rating; lower-confidence scores are marked provisional.
 
 Talkie Trivia remains a separate linked game. Its older 12-film editorial file is no longer an input to this site. Movie Archivist catalog edits must be captured in its committed recovery snapshot before the public update command can see them. Run `node --test public-catalog.test.cjs` in Movie Archivist before publishing changes to the export.
 

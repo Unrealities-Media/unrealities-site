@@ -18,6 +18,11 @@ test('import rejects duplicate identities, missing fields and executable URLs', 
   assert.throws(() => validate(projects.map((p, i) => i ? p : {...p, url:'//example.com'})));
 });
 
+test('project imports cannot add unpublished fields to the public snapshot', () => {
+  const projects = snapshot().map(p => p.id === 'rip-fmv' ? {...p, productionNotes: 'draft'} : p);
+  assert.throws(() => validate(projects), /unexpected field/i);
+});
+
 test('public text is escaped and destinations/status come from summaries', () => {
   const projects = snapshot().map((p, i) => i ? p : {...p, name:'<script>alert("x")</script>', status:'Released & ready'});
   const html = render('<!-- PROJECT_CARDS --><!-- TALKIE-TRIVIA_STATUS --><!-- TALKIE-TRIVIA_URL -->', projects);

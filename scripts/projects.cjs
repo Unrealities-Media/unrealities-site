@@ -5,13 +5,15 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const sources = { 'talkie-trivia': ['talkie-trivia'], DeckLogic: ['decklogic'], 'fmv-games': ['rip-fmv'], 'movie-archivist': ['time-travel'] };
 const order = ['talkie-trivia', 'decklogic', 'rip-fmv', 'time-travel'];
+const summaryFields = ['name', 'category', 'status', 'description', 'url', 'action', 'milestone', 'reviewedOn'];
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 function validate(projects, ids = order) {
   if (!Array.isArray(projects) || projects.length !== ids.length || new Set(projects.map(p => p.id)).size !== ids.length) throw Error('Expected unique project summaries: ' + ids.join(', '));
   for (const p of projects) {
     if (!ids.includes(p.id)) throw Error('Unexpected project: ' + p.id);
-    for (const field of ['name', 'category', 'status', 'description', 'url', 'action', 'milestone', 'reviewedOn']) {
+    if (Object.keys(p).some(key => key !== 'id' && !summaryFields.includes(key))) throw Error(`${p.id}: unexpected field in public summary`);
+    for (const field of summaryFields) {
       if (typeof p[field] !== 'string' || !p[field].trim()) throw Error(`${p.id}: missing ${field}`);
     }
     if (!/^https:\/\/[^\s]+$/.test(p.url) && !/^\/(?!\/)[\w/-]*$/.test(p.url)) throw Error(`${p.id}: unsafe URL`);
